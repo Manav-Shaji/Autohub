@@ -11,13 +11,10 @@ function SortDropdown({ sortOption, onSortChange }) {
           value={sortOption}
           onChange={(e) => onSortChange(e.target.value)}>
           <option value="default">Recommended</option>
-
           <option value="price-asc">Price: Low to High</option>
           <option value="price-desc">Price: High to Low</option>
-
           <option value="year-desc">Year: Newest First</option>
           <option value="year-asc">Year: Oldest First</option>
-
           <option value="mileage-asc">Mileage: Lowest First</option>
           <option value="mileage-desc">Mileage: Highest First</option>
         </Form.Select>

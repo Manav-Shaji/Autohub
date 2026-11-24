@@ -10,7 +10,6 @@ import cars from "./data/cars";
 
 function App() {
   const [favourites, setFavourites] = useState([]);
-
   const [compareIds, setCompareIds] = useState([]);
 
   const toggleFavourite = (carId) => {

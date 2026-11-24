@@ -1,5 +1,4 @@
 import { Container } from "react-bootstrap";
-
 import AppNavbar from "../components/Navbar";
 import CarList from "../components/CarList";
 
