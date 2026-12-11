@@ -1,7 +1,20 @@
 import { Container, Navbar, Nav } from "react-bootstrap";
-import { NavLink } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { NavLink, useNavigate } from "react-router-dom";
+import { toggleTheme } from "../redux/themeSlice.js";
+import { userLoggedOut } from "../redux/userSlice.js";
 
 function AppNavbar() {
+  const dispatch = useDispatch();
+  const theme = useSelector((state) => state.theme.mode);
+  const user = useSelector((state) => state.user.currentUser);
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    dispatch(userLoggedOut());
+    navigate("/");
+  };
+
   return (
     <Navbar expand="lg" className="app-navbar">
       <Container>
@@ -52,6 +65,31 @@ function AppNavbar() {
                 <path d="M8 7h11M8 12h11M8 17h11M4 7h.01M4 12h.01M4 17h.01" />
               </svg>
               Compare
+            </Nav.Link>
+            {user ? (
+              <>
+                {user.role === "admin" && (
+                  <Nav.Link as={NavLink} to="/admin">Manage cars</Nav.Link>
+                )}
+                <Nav.Link as={NavLink} to="/profile">
+                  My account
+                </Nav.Link>
+                <Nav.Link as="button" type="button" onClick={handleLogout}>
+                  Sign out
+                </Nav.Link>
+              </>
+            ) : (
+              <Nav.Link as={NavLink} to="/login">
+                Sign in
+              </Nav.Link>
+            )}
+            <Nav.Link
+              as="button"
+              type="button"
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+              onClick={() => dispatch(toggleTheme())}
+            >
+              {theme === "light" ? "Dark mode" : "Light mode"}
             </Nav.Link>
           </Nav>
         </Navbar.Collapse>

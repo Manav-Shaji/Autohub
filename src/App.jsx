@@ -1,45 +1,47 @@
-import { useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
 import CarDetails from "./pages/CarDetails";
 import Favourites from "./pages/Favourites";
 import CompareCars from "./components/CompareCars";
+import Auth from "./pages/Auth";
+import Profile from "./pages/Profile";
 
-import cars from "./data/cars";
+import Admin from "./pages/Admin";
+import {
+  carCompareCleared,
+  carCompareRemoved,
+  carCompareToggled,
+  carFavoriteToggled,
+} from "./redux/userSlice.js";
 
 function App() {
-  const [favourites, setFavourites] = useState([]);
-  const [compareIds, setCompareIds] = useState([]);
+  const dispatch = useDispatch();
+  const cars = useSelector((state) => state.cars);
+  const user = useSelector((state) => state.user.currentUser);
+  const userKey = user?.email || "guest";
+  const favourites = useSelector(
+    (state) => state.user.favoritesByUser[userKey] || [],
+  );
+  const compareIds = useSelector(
+    (state) => state.user.compareByUser[userKey] || [],
+  );
 
   const toggleFavourite = (carId) => {
-    setFavourites((previous) =>
-      previous.includes(carId)
-        ? previous.filter((id) => id !== carId)
-        : [...previous, carId],
-    );
+    dispatch(carFavoriteToggled(carId));
   };
 
   const toggleCompare = (carId) => {
-    setCompareIds((previous) => {
-      if (previous.includes(carId)) {
-        return previous.filter((id) => id !== carId);
-      }
-
-      if (previous.length >= 3) {
-        return previous;
-      }
-
-      return [...previous, carId];
-    });
+    dispatch(carCompareToggled(carId));
   };
 
   const removeCompare = (carId) => {
-    setCompareIds((previous) => previous.filter((id) => id !== carId));
+    dispatch(carCompareRemoved(carId));
   };
 
   const clearCompare = () => {
-    setCompareIds([]);
+    dispatch(carCompareCleared());
   };
 
   return (
@@ -49,6 +51,7 @@ function App() {
           path="/"
           element={
             <Home
+              cars={cars}
               favourites={favourites}
               onToggleFavourite={toggleFavourite}
               compareIds={compareIds}
@@ -61,6 +64,7 @@ function App() {
           path="/car/:id"
           element={
             <CarDetails
+              cars={cars}
               favourites={favourites}
               onToggleFavourite={toggleFavourite}
               compareIds={compareIds}
@@ -93,6 +97,10 @@ function App() {
             />
           }
         />
+        <Route path="/login" element={<Auth />} />
+        <Route path="/register" element={<Auth />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/admin" element={<Admin cars={cars} />} />
       </Routes>
     </BrowserRouter>
   );

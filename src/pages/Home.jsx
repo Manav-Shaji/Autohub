@@ -8,9 +8,8 @@ import FilterPanel from "../components/FilterPanel";
 import SortDropdown from "../components/SortDropdown";
 import CarList from "../components/CarList";
 
-import cars from "../data/cars";
 
-function Home({ favourites, onToggleFavourite, compareIds, onToggleCompare }) {
+function Home({ cars, favourites, onToggleFavourite, compareIds, onToggleCompare }) {
   const [search, setSearch] = useState("");
   const [filters, setFilters] = useState({
     make: "All",

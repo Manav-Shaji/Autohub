@@ -2,9 +2,9 @@ import { useParams, useNavigate } from "react-router-dom";
 import { Container, Row, Col, Card, Badge, Button } from "react-bootstrap";
 import AppNavbar from "../components/Navbar";
 import { CarImage, ImageAttribution } from "../components/CarCard";
-import cars from "../data/cars";
 
 function CarDetails({
+  cars,
   favourites = [],
   onToggleFavourite = () => {},
   compareIds = [],

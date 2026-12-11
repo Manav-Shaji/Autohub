@@ -30,6 +30,8 @@ export function CarImage({ car, className }) {
 }
 
 export function ImageAttribution({ credit }) {
+  if (!credit) return null;
+
   return (
     <div className="image-attribution">
       <span>Representative photo</span>

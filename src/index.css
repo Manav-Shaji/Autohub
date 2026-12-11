@@ -10,9 +10,35 @@
   --canvas: #f5f7fb;
   --line: #dbe3ef;
   --success: #16803d;
+  --success-text: #16803d;
   --danger: #b42318;
   --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.16);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f8fbff;
+  --ink-soft: #d2deef;
+  --brand: #7db8ff;
+  --brand-dark: #aed0ff;
+  --accent: #ffa15c;
+  --surface: #253650;
+  --surface-raised: #344761;
+  --canvas: #162238;
+  --line: #455a78;
+  --success: #15703a;
+  --success-text: #166534;
+  --danger: #ff8c8c;
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.42);
+  --bs-body-bg: var(--canvas);
+  --bs-body-color: var(--ink);
+  --bs-border-color: var(--line);
+  --bs-emphasis-color: var(--ink);
+  --bs-emphasis-color-rgb: 248, 251, 255;
+  --bs-secondary-color: var(--ink-soft);
+  --bs-secondary-color-rgb: 210, 222, 239;
 }
 
 * {
@@ -111,6 +137,102 @@ a {
   min-width: 44px;
   min-height: 44px;
   border: 1px solid var(--line);
+}
+
+:root[data-theme="dark"] .brand-mark {
+  background: var(--brand);
+  color: #12233b;
+}
+
+:root[data-theme="dark"] .app-navbar {
+  background: rgba(22, 34, 56, 0.96);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .app-navbar .navbar-brand,
+:root[data-theme="dark"] .app-navbar .nav-link {
+  color: var(--ink-soft);
+}
+
+:root[data-theme="dark"] .app-navbar .nav-link:hover,
+:root[data-theme="dark"] .app-navbar .nav-link.active {
+  background: #344a67;
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .app-navbar .navbar-toggler-icon {
+  filter: brightness(0) invert(1);
+}
+
+:root[data-theme="dark"] .filter-panel,
+:root[data-theme="dark"] .car-card,
+:root[data-theme="dark"] .empty-state,
+:root[data-theme="dark"] .detail-image-card,
+:root[data-theme="dark"] .detail-summary-card,
+:root[data-theme="dark"] .detail-overview-card,
+:root[data-theme="dark"] .detail-spec-card,
+:root[data-theme="dark"] .comparison-shell {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .filter-panel .form-control,
+:root[data-theme="dark"] .filter-panel .form-select,
+:root[data-theme="dark"] .sort-control .form-select {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .filter-panel .form-select,
+:root[data-theme="dark"] .sort-control .form-select {
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23d2deef' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+:root[data-theme="dark"] .filter-panel .form-label,
+:root[data-theme="dark"] .sort-control .form-label,
+:root[data-theme="dark"] .detail-highlight-grid dt,
+:root[data-theme="dark"] .detail-spec-grid dt {
+  color: var(--ink-soft);
+}
+
+:root[data-theme="dark"] .image-attribution,
+:root[data-theme="dark"] .detail-highlight-grid div,
+:root[data-theme="dark"] .comparison-shell tbody th {
+  background: var(--surface-raised);
+  color: var(--ink-soft);
+}
+
+:root[data-theme="dark"] .image-attribution a {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .hero-search .form-control {
+  color: #13213c;
+}
+
+:root[data-theme="dark"] .hero-search .form-control::placeholder {
+  color: #53657d;
+  opacity: 1;
+}
+
+:root[data-theme="dark"] .hero-search .input-group-text {
+  color: #475569;
+}
+
+:root[data-theme="dark"] .detail-image-wrap {
+  background: var(--surface-raised);
+}
+
+:root[data-theme="dark"] .detail-back,
+:root[data-theme="dark"] .clear-button {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .comparison-shell thead th {
+  background: var(--surface-raised);
+  color: var(--ink);
 }
 
 .marketplace-shell {
@@ -409,7 +531,7 @@ a {
   padding: 7px 9px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.94);
-  color: var(--success);
+  color: var(--success-text);
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
   font-size: 0.76rem;
   font-weight: 800;
