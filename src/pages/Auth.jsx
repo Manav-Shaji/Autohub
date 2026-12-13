@@ -4,7 +4,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { DEMO_ADMIN_EMAIL, userLoggedIn, userRegistered } from "../redux/userSlice.js";
 
 function Auth() {
-  const isRegistering = useLocation().pathname === "/register";
+  const location = useLocation();
+  const isRegistering = location.pathname === "/register";
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const accounts = useSelector((state) => state.user.accounts);
@@ -42,7 +43,7 @@ function Auth() {
       return;
     }
     dispatch(userLoggedIn({ name: account.name, email: account.email, role: account.role }));
-    navigate("/profile");
+    navigate(location.state?.from || "/");
   };
 
   return (

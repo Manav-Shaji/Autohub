@@ -1,16 +1,47 @@
-# React + Vite
+# AutoHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+AutoHub is a React car-listing practice project built with Vite, Redux Toolkit,
+React Router, and React Bootstrap.
 
-Currently, two official plugins are available:
+## Run the project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Open the local address printed by Vite. Check the project with:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run lint
+npm run build
+```
 
-## Expanding the ESLint configuration
+## Where to find things
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Location | Purpose |
+| --- | --- |
+| `src/main.jsx` | Starts React and provides the Redux store. |
+| `src/App.jsx` | Connects the browse, car details, favourites, compare, and account routes. |
+| `src/pages/` | Page components, including the car listing and details pages. |
+| `src/components/` | Reusable car cards, search, filters, sorting, and comparison. |
+| `src/data/cars.js` | Starter car listings. |
+| `src/redux/` | Car, user, and theme state, plus the Redux store. |
+| `src/index.css`, `src/App.css` | Global and app styles. |
+
+## How the app works
+
+1. `src/main.jsx` gives the app access to the Redux store.
+2. `src/App.jsx` matches the URL to a page and passes car, favourite, and comparison data to it.
+3. Page and component events dispatch Redux actions to update cars, favourites, and the compare list.
+4. The Redux store restores and saves listings, account-related state, favourites, comparison selections, and the theme in browser `localStorage`.
+
+## React concepts to notice
+
+- Components display the pages, cards, and controls.
+- Props pass data and event handlers between components.
+- Redux shares car and user-related state across routes.
+- Array methods help find, filter, and display listings.
+- React Router connects URLs to page components.
+
+> Demo only: account information stored in this browser is not real security and must not be used for real accounts.

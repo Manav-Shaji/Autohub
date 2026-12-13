@@ -1,5 +1,6 @@
 import { useSelector, useDispatch } from "react-redux";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ToastContainer, toast } from "react-toastify";
 
 import Home from "./pages/Home";
 import CarDetails from "./pages/CarDetails";
@@ -7,6 +8,10 @@ import Favourites from "./pages/Favourites";
 import CompareCars from "./components/CompareCars";
 import Auth from "./pages/Auth";
 import Profile from "./pages/Profile";
+import NotFound from "./pages/NotFound";
+import Footer from "./components/Footer";
+import Protect from "./utils/Protect";
+import Unauthorized from "./pages/Unauthorized";
 
 import Admin from "./pages/Admin";
 import {
@@ -29,10 +34,20 @@ function App() {
   );
 
   const toggleFavourite = (carId) => {
+    const isFavourite = favourites.includes(carId);
     dispatch(carFavoriteToggled(carId));
+    if (isFavourite) {
+      toast.info("Car removed from favourites.");
+    } else {
+      toast.success("Car added to favourites.");
+    }
   };
 
   const toggleCompare = (carId) => {
+    if (!compareIds.includes(carId) && compareIds.length >= 3) {
+      toast.error("You can compare up to 3 cars.");
+      return;
+    }
     dispatch(carCompareToggled(carId));
   };
 
@@ -46,6 +61,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <ToastContainer position="top-right" autoClose={2000} />
       <Routes>
         <Route
           path="/"
@@ -100,8 +116,13 @@ function App() {
         <Route path="/login" element={<Auth />} />
         <Route path="/register" element={<Auth />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/unauthorized" element={<Unauthorized />} />
+        <Route element={<Protect />}>
         <Route path="/admin" element={<Admin cars={cars} />} />
+        </Route>
+        <Route path="*" element={<NotFound />} />
       </Routes>
+      <Footer />
     </BrowserRouter>
   );
 }

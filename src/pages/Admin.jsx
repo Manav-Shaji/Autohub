@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Button, Container, Form, Table } from "react-bootstrap";
-import { useDispatch, useSelector } from "react-redux";
-import { Navigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
 import AppNavbar from "../components/Navbar";
 import { carAdded, carDeleted, carUpdated } from "../redux/carsSlice.js";
 
@@ -21,12 +20,9 @@ const fields = [
 ];
 
 function Admin({ cars }) {
-  const user = useSelector((state) => state.user.currentUser);
   const dispatch = useDispatch();
   const [editingCar, setEditingCar] = useState(null);
   const [message, setMessage] = useState("");
-
-  if (!user || user.role !== "admin") return <Navigate to="/" replace />;
 
   const handleSubmit = (event) => {
     event.preventDefault();
