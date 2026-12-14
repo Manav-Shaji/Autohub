@@ -4,8 +4,8 @@ function FilterPanel({ filters, onFilterChange, cars, onReset }) {
   const makes = [...new Set(cars.map((car) => car.make))];
   const bodyTypes = [...new Set(cars.map((car) => car.bodyType))];
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  const handleChange = (event) => {
+    const { name, value } = event.target;
 
     onFilterChange({
       ...filters,

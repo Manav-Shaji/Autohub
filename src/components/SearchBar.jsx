@@ -25,7 +25,7 @@ function SearchBar({ search, onSearchChange }) {
           type="search"
           placeholder="Search make, model or location..."
           value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
+          onChange={(event) => onSearchChange(event.target.value)}
         />
       </InputGroup>
     </div>

@@ -63,14 +63,6 @@ function CarCard({
   onToggleCompare,
   compareIdsFull,
 }) {
-  const formatPrice = (price) => {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
-
   return (
     <Card className="h-100 shadow-sm car-card">
       <div className="car-image-wrap">
@@ -92,7 +84,9 @@ function CarCard({
           {car.make} {car.model}
         </h3>
 
-        <p className="car-price">{formatPrice(car.price)}</p>
+        <p className="car-price">
+          ₹{car.price.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
+        </p>
 
         <p className="car-spec">
           {car.year} · {car.mileage.toLocaleString("en-IN")} km

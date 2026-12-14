@@ -23,63 +23,66 @@ function Home({ cars, favourites, onToggleFavourite, compareIds, onToggleCompare
   });
   const [sortOption, setSortOption] = useState("default");
 
-  const filteredCars = cars.filter((car) => {
-    const searchMatch =
-      car.make.toLowerCase().includes(search.toLowerCase()) ||
-      car.model.toLowerCase().includes(search.toLowerCase()) ||
-      car.location.toLowerCase().includes(search.toLowerCase());
-
-    const makeMatch = filters.make === "All" || car.make === filters.make;
-
-    const bodyMatch =
-      filters.bodyType === "All" || car.bodyType === filters.bodyType;
-
-    const fuelMatch =
-      filters.fuelType === "All" || car.fuelType === filters.fuelType;
-
-    const transmissionMatch =
-      filters.transmission === "All" ||
-      car.transmission === filters.transmission;
-
-    const priceMatch =
-      car.price >= Number(filters.minPrice) &&
-      car.price <= Number(filters.maxPrice);
-
-    const yearMatch = car.year >= Number(filters.minYear);
-
-    const mileageMatch = car.mileage <= Number(filters.maxMileage);
-
-    return (
-      searchMatch &&
-      makeMatch &&
-      bodyMatch &&
-      fuelMatch &&
-      transmissionMatch &&
-      priceMatch &&
-      yearMatch &&
-      mileageMatch
+  let filteredCars = [...cars];
+  if (search !== "") {
+    const searchText = search.toLowerCase();
+    filteredCars = filteredCars.filter(
+      (car) =>
+        car.make.toLowerCase().includes(searchText) ||
+        car.model.toLowerCase().includes(searchText) ||
+        car.location.toLowerCase().includes(searchText),
     );
-  });
+  }
+  if (filters.make !== "All") {
+    filteredCars = filteredCars.filter((car) => car.make === filters.make);
+  }
+  if (filters.bodyType !== "All") {
+    filteredCars = filteredCars.filter(
+      (car) => car.bodyType === filters.bodyType,
+    );
+  }
+  if (filters.fuelType !== "All") {
+    filteredCars = filteredCars.filter(
+      (car) => car.fuelType === filters.fuelType,
+    );
+  }
+  if (filters.transmission !== "All") {
+    filteredCars = filteredCars.filter(
+      (car) => car.transmission === filters.transmission,
+    );
+  }
+  filteredCars = filteredCars.filter(
+    (car) => car.price >= Number(filters.minPrice),
+  );
+  filteredCars = filteredCars.filter(
+    (car) => car.price <= Number(filters.maxPrice),
+  );
+  filteredCars = filteredCars.filter(
+    (car) => car.year >= Number(filters.minYear),
+  );
+  filteredCars = filteredCars.filter(
+    (car) => car.mileage <= Number(filters.maxMileage),
+  );
 
-  const sortedCars = [...filteredCars].sort((a, b) => {
+  const sortedCars = [...filteredCars].sort((firstCar, secondCar) => {
     switch (sortOption) {
       case "price-asc":
-        return a.price - b.price;
+        return firstCar.price - secondCar.price;
 
       case "price-desc":
-        return b.price - a.price;
+        return secondCar.price - firstCar.price;
 
       case "year-asc":
-        return a.year - b.year;
+        return firstCar.year - secondCar.year;
 
       case "year-desc":
-        return b.year - a.year;
+        return secondCar.year - firstCar.year;
 
       case "mileage-asc":
-        return a.mileage - b.mileage;
+        return firstCar.mileage - secondCar.mileage;
 
       case "mileage-desc":
-        return b.mileage - a.mileage;
+        return secondCar.mileage - firstCar.mileage;
 
       default:
         return 0;

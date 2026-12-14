@@ -28,17 +28,16 @@ function CarDetails({
     );
   }
 
-  const formatPrice = (price) =>
-    new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0,
-    }).format(price);
-
   const carName = `${car.make} ${car.model}`;
   const isFavourite = favourites.includes(car.id);
   const isCompared = compareIds.includes(car.id);
   const compareIsFull = compareIds.length >= 3;
+  let compareAriaLabel = `Add ${carName} to compare`;
+  if (isCompared) {
+    compareAriaLabel = `Remove ${carName} from compare`;
+  } else if (compareIsFull) {
+    compareAriaLabel = "Compare limit reached: three cars maximum";
+  }
 
   return (
     <>
@@ -95,7 +94,9 @@ function CarDetails({
                     {car.year} {car.bodyType}
                   </p>
                   <h1>{carName}</h1>
-                  <h2 className="detail-price">{formatPrice(car.price)}</h2>
+                  <h2 className="detail-price">
+                    ₹{car.price.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
+                  </h2>
 
                   <div className="detail-badges">
                     {car.fuelType === "Electric" && (
@@ -151,13 +152,7 @@ function CarDetails({
                       variant={isCompared ? "success" : "outline-primary"}
                       onClick={() => onToggleCompare(car.id)}
                       disabled={!isCompared && compareIsFull}
-                      aria-label={
-                        compareIsFull && !isCompared
-                          ? "Compare limit reached: three cars maximum"
-                          : isCompared
-                          ? `Remove ${carName} from compare`
-                          : `Add ${carName} to compare`
-                      }>
+                      aria-label={compareAriaLabel}>
                       {isCompared ? "Added to Compare" : "Compare"}
                     </Button>
                   </div>

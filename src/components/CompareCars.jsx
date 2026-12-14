@@ -5,19 +5,12 @@ import AppNavbar from "./Navbar";
 function CompareCars({ cars, compareIds, onRemove, onClear }) {
   const selectedCars = cars.filter((car) => compareIds.includes(car.id));
 
-  const formatPrice = (price) => {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
-
   const comparisonFields = [
     {
       label: "Price",
       key: "price",
-      format: formatPrice,
+      format: (price) =>
+        `₹${price.toLocaleString("en-IN", { maximumFractionDigits: 0 })}`,
     },
     {
       label: "Year",
