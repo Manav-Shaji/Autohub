@@ -10,7 +10,7 @@ function CompareCars({ cars, compareIds, onRemove, onClear }) {
       label: "Price",
       key: "price",
       format: (price) =>
-        `₹${price.toLocaleString("en-IN", { maximumFractionDigits: 0 })}`,
+        `₹${price.toLocaleString("en-IN")}`,
     },
     {
       label: "Year",

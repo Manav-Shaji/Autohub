@@ -95,7 +95,7 @@ function CarDetails({
                   </p>
                   <h1>{carName}</h1>
                   <h2 className="detail-price">
-                    ₹{car.price.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
+                    ₹{car.price.toLocaleString("en-IN")}
                   </h2>
 
                   <div className="detail-badges">

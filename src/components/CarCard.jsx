@@ -85,7 +85,7 @@ function CarCard({
         </h3>
 
         <p className="car-price">
-          ₹{car.price.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
+          ₹{car.price.toLocaleString("en-IN")}
         </p>
 
         <p className="car-spec">

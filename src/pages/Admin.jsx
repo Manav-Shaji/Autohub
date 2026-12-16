@@ -103,7 +103,7 @@ function Admin({ cars }) {
                 <tr key={car.id}>
                   <td>{car.make} {car.model}</td>
                   <td>{car.year}</td>
-                  <td>{car.price.toLocaleString("en-IN")}</td>
+                  <td>₹{car.price.toLocaleString("en-IN")}</td>
                   <td className="d-flex gap-2">
                     <Button size="sm" variant="outline-primary" onClick={() => setEditingCar(car)}>Edit</Button>
                     <Button size="sm" variant="outline-danger" onClick={() => handleDelete(car)}>Delete</Button>

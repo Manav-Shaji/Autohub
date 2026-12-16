@@ -17,7 +17,6 @@ export function loadFromStorage(key, fallback) {
     return fallback;
   }
 }
-
 const savedUserState = loadFromStorage(USER_STORAGE_KEY, {
   accounts: [], favoritesByUser: {}, compareByUser: {},
 });
@@ -29,14 +28,27 @@ const favoritesByUser = {
   guest: savedUserState.favoritesByUser?.guest || loadFromStorage(LEGACY_FAVOURITES_KEY, []),
 };
 const compareByUser = {};
-for (const email of Object.keys(savedUserState.compareByUser || {})) {
-  const savedIds = savedUserState.compareByUser[email].filter((id) => initialCars.some((car) => car.id === id));
-  compareByUser[email] = [...new Set(savedIds)].slice(0, 3);
+for (const email in savedUserState.compareByUser || {}) {
+  const savedIds = savedUserState.compareByUser[email];
+  const validIds = [];
+  for (const id of savedIds) {
+    const carExists = initialCars.find((car) => car.id === id);
+    if (carExists && !validIds.includes(id)) {
+      validIds.push(id);
+    }
+  }
+  compareByUser[email] = validIds.slice(0, 3);
 }
 if (!compareByUser.guest) {
   const legacyCompareIds = loadFromStorage(LEGACY_COMPARE_KEY, []);
-  const validLegacyIds = legacyCompareIds.filter((id) => initialCars.some((car) => car.id === id));
-  compareByUser.guest = [...new Set(validLegacyIds)].slice(0, 3);
+  const validLegacyIds = [];
+  for (const id of legacyCompareIds) {
+    const carExists = initialCars.find((car) => car.id === id);
+    if (carExists && !validLegacyIds.includes(id)) {
+      validLegacyIds.push(id);
+    }
+  }
+  compareByUser.guest = validLegacyIds.slice(0, 3);
 }
 const initialUserState = {
   ...savedUserState,
@@ -44,15 +56,12 @@ const initialUserState = {
   favoritesByUser,
   compareByUser,
 };
-
 const store = configureStore({
   reducer: { theme: themeReducer, user: userReducer, cars: carsReducer },
   preloadedState: { user: initialUserState, cars: initialCars },
 });
-
 let currentTheme = store.getState().theme.mode;
 document.documentElement.dataset.theme = currentTheme;
-
 store.subscribe(() => {
   const state = store.getState();
   const { mode } = state.theme;
