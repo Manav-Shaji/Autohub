@@ -1,5 +1,5 @@
 import { useSelector, useDispatch } from "react-redux";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 
 import Home from "./pages/Home";
@@ -13,7 +13,12 @@ import Footer from "./components/Footer";
 import Protect from "./utils/Protect";
 import Unauthorized from "./pages/Unauthorized";
 
-import Admin from "./pages/Admin";
+import DealerLayout from "./Layouts/DealerLayout.jsx";
+import GarageLayout from "./Layouts/GarageLayout.jsx";
+import DealerDashboard from "./Admin/DealerDashboard.jsx";
+import ManageAccounts from "./Admin/ManageAccounts.jsx";
+import ManageCars from "./Admin/ManageCars.jsx";
+import GarageDashboard from "./User/GarageDashboard.jsx";
 import {
   carCompareCleared,
   carCompareRemoved,
@@ -117,8 +122,32 @@ function App() {
         <Route path="/register" element={<Auth />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/unauthorized" element={<Unauthorized />} />
-        <Route element={<Protect />}>
-        <Route path="/admin" element={<Admin cars={cars} />} />
+        <Route element={<Protect allowedRoles={["user", "seller", "admin"]} />}>
+          <Route element={<GarageLayout />}>
+            <Route path="/garage" element={<Navigate to="/garage/dashboard" replace />} />
+            <Route path="/garage/dashboard" element={<GarageDashboard />} />
+          </Route>
+        </Route>
+        <Route element={<Protect allowedRoles={["admin", "seller"]} />}>
+          <Route element={<DealerLayout />}>
+            <Route
+              path="/dashboard"
+              element={<DealerDashboard cars={cars} />}
+            />
+            <Route
+              path="/cars/manage"
+              element={<ManageCars cars={cars} />}
+            />
+            <Route path="/cars/add" element={<ManageCars cars={cars} />} />
+            <Route
+              path="/cars/edit/:id"
+              element={<ManageCars cars={cars} />}
+            />
+            <Route path="/admin" element={<Navigate to="/dashboard" replace />} />
+            <Route element={<Protect allowedRoles={["admin"]} />}>
+              <Route path="/admin/accounts" element={<ManageAccounts />} />
+            </Route>
+          </Route>
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>

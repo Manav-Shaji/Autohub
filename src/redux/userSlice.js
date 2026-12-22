@@ -1,6 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 export const DEMO_ADMIN_EMAIL = "admin@autohub.demo";
+export const USER_ROLES = ["admin", "seller", "user"];
+export const USER_STATUSES = ["Active", "Inactive"];
 
 function getUserKey(state) {
   return state.currentUser?.email || "guest";
@@ -19,6 +21,7 @@ const userSlice = createSlice({
       state.accounts.push({
         ...action.payload,
         role: action.payload.email === DEMO_ADMIN_EMAIL ? "admin" : "user",
+        status: "Active",
       });
     },
     userLoggedIn(state, action) {
@@ -26,6 +29,38 @@ const userSlice = createSlice({
     },
     userLoggedOut(state) {
       state.currentUser = null;
+    },
+    changeUserRole(state, action) {
+      const { email, role } = action.payload;
+      if (!USER_ROLES.includes(role) || email === DEMO_ADMIN_EMAIL) {
+        return;
+      }
+      const account = state.accounts.find((item) => item.email === email);
+      if (!account) {
+        return;
+      }
+      account.role = role;
+      if (state.currentUser?.email === email) {
+        state.currentUser.role = role;
+      }
+    },
+    changeUserStatus(state, action) {
+      const { email, status } = action.payload;
+      if (!USER_STATUSES.includes(status) || email === DEMO_ADMIN_EMAIL) {
+        return;
+      }
+      const account = state.accounts.find((item) => item.email === email);
+      if (!account || account.role === "admin") {
+        return;
+      }
+      account.status = status;
+      if (state.currentUser?.email === email) {
+        if (status === "Inactive") {
+          state.currentUser = null;
+        } else {
+          state.currentUser.status = status;
+        }
+      }
     },
     carFavoriteToggled(state, action) {
       const key = getUserKey(state);
@@ -61,6 +96,8 @@ export const {
   userRegistered,
   userLoggedIn,
   userLoggedOut,
+  changeUserRole,
+  changeUserStatus,
   carFavoriteToggled,
   carCompareToggled,
   carCompareRemoved,

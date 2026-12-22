@@ -52,7 +52,19 @@ if (!compareByUser.guest) {
 }
 const initialUserState = {
   ...savedUserState,
-  currentUser: account ? { name: account.name, email: account.email, role: account.role || "user" } : null,
+  accounts: (savedUserState.accounts || []).map((savedAccount) => ({
+    ...savedAccount,
+    status: savedAccount.status === "Inactive" ? "Inactive" : "Active",
+  })),
+  currentUser:
+    account && account.status !== "Inactive"
+      ? {
+          name: account.name,
+          email: account.email,
+          role: account.role || "user",
+          status: account.status || "Active",
+        }
+      : null,
   favoritesByUser,
   compareByUser,
 };

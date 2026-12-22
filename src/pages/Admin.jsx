@@ -1,7 +1,6 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Button, Container, Form, Table } from "react-bootstrap";
-import { useDispatch } from "react-redux";
-import AppNavbar from "../components/Navbar";
+import { useDispatch, useSelector } from "react-redux";
 import { carAdded, carDeleted, carUpdated } from "../redux/carsSlice.js";
 
 const fields = [
@@ -19,9 +18,21 @@ const fields = [
   ["image", "Image URL", "url"],
 ];
 
-function Admin({ cars }) {
+function Admin({ cars, editingId }) {
   const dispatch = useDispatch();
-  const [editingCar, setEditingCar] = useState(null);
+  const currentUser = useSelector((state) => state.user.currentUser);
+  const visibleCars = useMemo(
+    () =>
+      currentUser?.role === "admin"
+        ? cars
+        : cars.filter((car) => car.sellerEmail === currentUser?.email),
+    [cars, currentUser?.email, currentUser?.role],
+  );
+  const [editingCar, setEditingCar] = useState(() =>
+    editingId
+      ? visibleCars.find((car) => String(car.id) === String(editingId)) || null
+      : null,
+  );
   const [message, setMessage] = useState("");
 
   const handleSubmit = (event) => {
@@ -36,7 +47,13 @@ function Admin({ cars }) {
       dispatch(carUpdated({ ...editingCar, ...car }));
       setMessage("Car listing updated.");
     } else {
-      dispatch(carAdded({ ...car, imageCredit: null }));
+      dispatch(
+        carAdded({
+          ...car,
+          sellerEmail: currentUser?.email,
+          imageCredit: null,
+        }),
+      );
       setMessage("Car listing added.");
     }
     setEditingCar(null);
@@ -53,7 +70,6 @@ function Admin({ cars }) {
 
   return (
     <>
-      <AppNavbar />
       <Container className="py-4">
         <p className="text-uppercase text-muted">AutoHub administration</p>
         <h1>Manage car listings</h1>
@@ -99,7 +115,7 @@ function Admin({ cars }) {
               <tr><th>Car</th><th>Year</th><th>Price</th><th>Actions</th></tr>
             </thead>
             <tbody>
-              {cars.map((car) => (
+              {visibleCars.map((car) => (
                 <tr key={car.id}>
                   <td>{car.make} {car.model}</td>
                   <td>{car.year}</td>
@@ -110,7 +126,7 @@ function Admin({ cars }) {
                   </td>
                 </tr>
               ))}
-              {cars.length === 0 && <tr><td colSpan={4}>No car listings yet.</td></tr>}
+              {visibleCars.length === 0 && <tr><td colSpan={4}>No car listings yet.</td></tr>}
             </tbody>
           </Table>
         </div>
