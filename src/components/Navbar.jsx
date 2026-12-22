@@ -68,9 +68,12 @@ function AppNavbar() {
             </Nav.Link>
             {user ? (
               <>
-                {user.role === "admin" && (
-                  <Nav.Link as={NavLink} to="/admin">Manage cars</Nav.Link>
+                {["admin", "seller"].includes(user.role) && (
+                  <Nav.Link as={NavLink} to="/dashboard">Manage cars</Nav.Link>
                 )}
+                <Nav.Link as={NavLink} to="/garage/dashboard">
+                  My garage
+                </Nav.Link>
                 <Nav.Link as={NavLink} to="/profile">
                   My account
                 </Nav.Link>
